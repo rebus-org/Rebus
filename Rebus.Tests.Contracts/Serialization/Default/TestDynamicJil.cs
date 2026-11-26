@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Threading;
 using NUnit.Framework;
 using Rebus.Activation;
@@ -57,11 +56,11 @@ public class TestDynamicCapabilityOfDefaultSerializer : FixtureBase
             {Headers.ContentType, "application/json;charset=utf-8"},
         };
 
-        var transportMessage = new TransportMessage(headers, Encoding.UTF8.GetBytes(@"{
+        var transportMessage = new TransportMessage(headers, @"{
     ""something"": {
         ""text"": ""OMG dynamic JSON BABY!!""
     }
-}"));
+}"u8.ToArray());
         _network.Deliver(InputQueueName, new InMemTransportMessage(transportMessage));
 
         gotTheMessage.WaitOrDie(TimeSpan.FromSeconds(5));

@@ -1181,6 +1181,7 @@
 
 ## 8.11.0
 * Update System.Text.Json dependency to 11.0.0
+* Remove .NET 6 compilation target
 
 ---
 

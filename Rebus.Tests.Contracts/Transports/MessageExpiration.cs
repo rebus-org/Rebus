@@ -132,6 +132,6 @@ public abstract class MessageExpiration<TTransportFactory> : FixtureBase where T
 
     static byte[] DontCareAboutTheBody()
     {
-        return System.Text.Encoding.UTF8.GetBytes("Dont Care About The Body");
+        return "Dont Care About The Body"u8.ToArray();
     }
 }

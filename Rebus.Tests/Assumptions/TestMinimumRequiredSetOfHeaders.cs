@@ -66,7 +66,7 @@ did not contain the expected values");
             {Headers.ContentType, "application/json;charset=utf-8" },
             {Headers.Type, "Rebus.Tests.Assumptions.TestMinimumRequiredSetOfHeaders+SomeRandomMessage, Rebus.Tests" }
         };
-        var body = Encoding.UTF8.GetBytes("{text:'hej søtte', time: '1979-03-19T14:00:00+01:00'}");
+        var body = "{text:'hej søtte', time: '1979-03-19T14:00:00+01:00'}"u8.ToArray();
         var manuallyConstructedTransportMessage = new TransportMessage(headers, body);
 
         _network.Deliver(QueueName, new InMemTransportMessage(manuallyConstructedTransportMessage));

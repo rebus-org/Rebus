@@ -36,7 +36,7 @@ public class TestFileSystemDataBusStorage : FixtureBase
         const string knownId = "known-id";
 
         Console.WriteLine("Saving some data");
-        await _storage.Save(knownId, new MemoryStream(Encoding.UTF8.GetBytes("hej med dig min ven!")));
+        await _storage.Save(knownId, new MemoryStream("hej med dig min ven!"u8.ToArray()));
 
         var caughtExceptions = new ConcurrentQueue<Exception>();
 

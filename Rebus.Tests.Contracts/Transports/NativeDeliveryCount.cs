@@ -34,7 +34,7 @@ public abstract class NativeDeliveryCount<TTransportFactory> : FixtureBase where
         var transport = _factory.Create(randomQueueName);
 
         var headers = new Dictionary<string, string> { [Headers.MessageId] = Guid.NewGuid().ToString("n") };
-        var transportMessage = new TransportMessage(headers, Encoding.UTF8.GetBytes("HEJ MED DIG MIN VEN"));
+        var transportMessage = new TransportMessage(headers, "HEJ MED DIG MIN VEN"u8.ToArray());
 
         using (var scope = new RebusTransactionScope())
         {
