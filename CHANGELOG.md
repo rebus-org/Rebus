@@ -1179,6 +1179,9 @@
 ## 8.10.0
 * Add .NET 11 compilation target with runtime async ON
 
+## 8.11.0
+* Update System.Text.Json dependency to 11.0.0
+
 ---
 
 [AndreaCuneo]: https://github.com/AndreaCuneo
